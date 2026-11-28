@@ -1,0 +1,264 @@
+# VIVA QUESTIONS AND ANSWERS
+## AI-Powered Retail Sales Data Analysis and Business Intelligence System
+
+This guide helps students prepare for project reviews, viva examinations, and technical interviews.
+
+Students should understand the answers and explain them in their own words.
+
+# PART 1: PROJECT-RELATED QUESTIONS
+
+### 1. What is the title of your project?
+
+My project is titled **AI-Powered Retail Sales Data Analysis and Business Intelligence System**. It analyzes retail sales data using Python, SQL, and Power BI and generates AI-based business insights.
+
+### 2. What is the main objective of your project?
+
+The main objective is to analyze retail sales and profit data, identify business trends, and present meaningful insights through an interactive dashboard with AI-generated explanations.
+
+### 3. What problem does your project solve?
+
+Retail data can be difficult to analyze manually. Our project cleans and analyzes the data, visualizes important metrics, and helps users understand business performance more easily.
+
+### 4. What dataset did you use?
+
+We used the Sample Superstore retail dataset. It contains information about orders, sales, profit, products, categories, regions, and customer segments.
+
+### 5. Explain the overall project workflow.
+
+First, we load and clean the dataset using Python. Then we perform exploratory data analysis and store the data in SQLite. We create an interactive dashboard in Power BI and integrate a local AI model through Ollama to generate business insights.
+
+### 6. What are the main modules in your project?
+
+The main modules are:
+
+- Data loading and cleaning
+- Exploratory data analysis
+- SQLite database analysis
+- Power BI dashboard development
+- AI integration and insight generation
+
+### 7. What is the output of your project?
+
+The output is an interactive Power BI dashboard containing sales and profit analysis, along with AI-generated business insights based on the selected data.
+
+### 8. What is the role of AI in your project?
+
+AI converts selected sales information into natural-language insights. It helps users understand trends and possible business actions without manually interpreting every chart.
+
+# PART 2: PYTHON AND DATA ANALYSIS
+
+### 9. Why did you use Python?
+
+Python provides libraries such as Pandas, NumPy, Matplotlib, and Seaborn that make data cleaning, analysis, and visualization easier.
+
+### 10. What is Pandas?
+
+Pandas is a Python library used for data manipulation and analysis. It provides data structures such as Series and DataFrame.
+
+### 11. What is a DataFrame?
+
+A DataFrame is a two-dimensional tabular data structure with rows and columns.
+
+### 12. What is data cleaning?
+
+Data cleaning is the process of identifying and correcting missing, duplicate, inconsistent, or incorrect data.
+
+### 13. How do you check missing values in Pandas?
+
+```python
+df.isnull().sum()
+```
+
+This returns the number of missing values in each column.
+
+### 14. How do you remove duplicate records?
+
+```python
+df.drop_duplicates(inplace=True)
+```
+
+This removes duplicate rows from the DataFrame.
+
+### 15. What is Exploratory Data Analysis (EDA)?
+
+EDA is the process of examining and summarizing a dataset using statistical methods and visualizations to understand its patterns and relationships.
+
+### 16. Why do we use Matplotlib and Seaborn?
+
+They are Python visualization libraries used to create charts and graphs that help identify patterns and trends in data.
+
+### 17. What is the difference between a bar chart and a line chart?
+
+A bar chart compares values across categories. A line chart is commonly used to show trends over time.
+
+# PART 3: SQL AND SQLITE
+
+### 18. What is SQL?
+
+SQL stands for Structured Query Language. It is used to create, retrieve, update, and manage data in relational databases.
+
+### 19. What is SQLite?
+
+SQLite is a lightweight relational database that stores data in a local database file. It does not require a separate database server.
+
+### 20. Why did you use SQLite?
+
+SQLite provides a simple way to store structured data and perform SQL queries without setting up a database server.
+
+### 21. What is a SQL query?
+
+A SQL query is a statement used to retrieve or manipulate data in a database.
+
+### 22. Write a query to calculate total sales.
+
+```sql
+SELECT SUM(Sales) AS Total_Sales
+FROM retail_sales;
+```
+
+### 23. Write a query to calculate sales by region.
+
+```sql
+SELECT Region, SUM(Sales) AS Total_Sales
+FROM retail_sales
+GROUP BY Region;
+```
+
+### 24. What is the purpose of GROUP BY?
+
+`GROUP BY` groups rows with the same values so aggregate functions such as `SUM()`, `COUNT()`, and `AVG()` can be applied to each group.
+
+### 25. What is the difference between WHERE and HAVING?
+
+`WHERE` filters individual rows before grouping. `HAVING` filters groups after `GROUP BY` is applied.
+
+# PART 4: POWER BI
+
+### 26. What is Power BI?
+
+Power BI is a business intelligence tool used to connect, transform, analyze, and visualize data through reports and dashboards.
+
+### 27. Why did you use Power BI?
+
+We used Power BI to present sales and profit information through interactive charts, KPI cards, and slicers.
+
+### 28. What is a KPI?
+
+KPI stands for Key Performance Indicator. It is a measurable value used to evaluate business performance.
+
+Examples in our project include total sales, total profit, and quantity sold.
+
+### 29. What is a slicer?
+
+A slicer is a visual filter that allows users to filter report data based on selected values, such as region, category, or date.
+
+### 30. What is the difference between a report and a dashboard?
+
+A Power BI report can contain multiple interactive pages and visuals. A dashboard in Power BI Service is generally a single-page canvas containing pinned visuals.
+
+### 31. What is DAX?
+
+DAX stands for Data Analysis Expressions. It is a formula language used in Power BI to create measures and calculated columns.
+
+### 32. What is a measure?
+
+A measure is a calculation evaluated dynamically based on the current filter context.
+
+Example:
+
+```DAX
+Total Sales = SUM(retail_sales[Sales])
+```
+
+### 33. What happens when a user changes a slicer?
+
+The slicer filters the relevant data. The connected visuals update based on the selected filter context.
+
+# PART 5: AI AND OLLAMA
+
+### 34. What is Ollama?
+
+Ollama is a tool that allows users to run supported language models locally on their computers.
+
+### 35. Which AI model did you use?
+
+We used the Llama 3.2:1B model through Ollama.
+
+### 36. Did you train the AI model yourself?
+
+No. We used an existing language model. We provide it with selected sales information and a prompt so it can generate business insights.
+
+### 37. What is a prompt?
+
+A prompt is the input instruction or information provided to an AI model to guide its response.
+
+### 38. How does the AI model receive data?
+
+A Python script prepares a prompt and sends it to the local Ollama API using the Python Requests library.
+
+### 39. What is an API?
+
+API stands for Application Programming Interface. It allows different software applications or components to communicate with one another.
+
+### 40. What is the API endpoint used in your project?
+
+The local Ollama endpoint is:
+
+`http://localhost:11434/api/generate`
+
+### 41. Why did you use the Requests library?
+
+The Requests library allows Python to send HTTP requests to the Ollama API and receive the model's response.
+
+### 42. Does the AI model access the internet?
+
+The model in this project runs locally through Ollama. It generates responses using the prompt and its learned model knowledge; it does not automatically retrieve live internet data.
+
+### 43. Can AI-generated insights always be trusted?
+
+No. AI-generated insights may be inaccurate or too general. The output should be checked against the actual data and calculations.
+
+### 44. What happens if Ollama is not running?
+
+The Python script or AI visual may fail to connect to the local API. Ollama must be running and the required model must be available.
+
+# PART 6: PROJECT DEMONSTRATION QUESTIONS
+
+### 45. Can you demonstrate your project?
+
+Yes. I will open the Power BI report, explain the KPI cards and charts, and demonstrate how the slicers filter the data.
+
+### 46. Can you show how AI insights change?
+
+Yes. I will change the dashboard slicers and demonstrate how the selected data is passed to the AI integration to generate updated insights.
+
+### 47. What was the most challenging part of the project?
+
+One challenging part was integrating the local AI model with the dashboard and ensuring that the AI insights respond to the selected data.
+
+Students should describe the actual challenges they faced during their own setup.
+
+### 48. What did you learn from this project?
+
+I learned how to clean and analyze data using Python, query structured data using SQL, build interactive dashboards in Power BI, and integrate a locally running AI model.
+
+### 49. What are the limitations of your project?
+
+The project depends on the available dataset, and the AI model may generate inaccurate insights. The local AI integration also requires Ollama to be running on the same computer.
+
+### 50. How can you improve this project in the future?
+
+We can add live data sources, sales forecasting, customer segmentation, improved AI prompts, and additional business performance indicators.
+
+# FINAL VIVA PREPARATION
+
+Students should prepare to:
+
+1. Explain the project in their own words.
+2. Demonstrate the Power BI dashboard.
+3. Explain the purpose of Python, SQL, Power BI, and Ollama.
+4. Explain the AI integration workflow.
+5. Answer questions using actual project outputs.
+6. Discuss project limitations and future enhancements.
+
+**Important:** Do not memorize answers blindly. Understand the concepts and be prepared to explain the actual implementation used in the project.

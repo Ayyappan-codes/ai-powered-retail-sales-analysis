@@ -1,0 +1,205 @@
+# INSTALLATION GUIDE
+## AI-Powered Retail Sales Data Analysis and Business Intelligence System
+
+This guide explains how to set up and run the project on your computer.
+
+## 1. Software Requirements
+
+Install or access the following:
+
+- Google account (for Google Colab)
+- Power BI Desktop
+- Python through Anaconda
+- Ollama
+- Llama 3.2:1B model
+
+**Note:** The project uses a local AI model through Ollama. A Streamlit chatbot is not required.
+
+---
+
+## 2. Google Colab Setup
+
+1. Open Google Colab: https://colab.research.google.com/
+2. Sign in using your Google account.
+3. Open the notebook provided in the `Python` folder:
+   `AI_Retail_Sales_Analysis.ipynb`
+4. Upload the notebook to Google Colab.
+5. Upload the required dataset if the notebook asks for it.
+6. Run the notebook cells in sequence.
+
+The notebook performs:
+- Data loading
+- Data cleaning
+- Exploratory data analysis
+- Data visualization
+- SQL analysis using SQLite
+- Exporting cleaned data
+
+The cleaned dataset should be saved as:
+
+`Retail_Sales_Cleaned.csv`
+
+The SQLite database should be saved as:
+
+`retail_sales.db`
+
+---
+
+## 3. Power BI Setup
+
+1. Install and open Power BI Desktop.
+2. Open the provided file:
+   `AI_Integrated_Sales_and_Profit_Analysis.pbix`
+3. If Power BI asks for a data source path, locate:
+   `Dataset/Retail_Sales_Cleaned.csv`
+4. Select the correct file and apply the changes.
+5. Check whether the dashboard visuals display correctly.
+
+The dashboard contains KPI cards, charts, filters, and AI-generated business insights.
+
+### If the dataset path is missing
+
+1. Open Power BI Desktop.
+2. Select **Transform data**.
+3. Open **Data source settings**.
+4. Change the source path to the location of `Retail_Sales_Cleaned.csv`.
+5. Apply the changes and refresh the report.
+
+---
+
+## 4. Python and Anaconda Setup
+
+1. Install Anaconda if it is not already installed.
+2. Open Anaconda Prompt.
+3. Install the required Python packages:
+
+```bash
+python -m pip install pandas requests
+```
+
+If packages are already installed, you can continue to the next step.
+
+### Open IDLE using Anaconda Python
+
+If IDLE uses a different Python installation, open it through Anaconda Python.
+
+Example:
+
+```bash
+D:\Anaconda\python.exe -m idlelib
+```
+
+Replace the path with your actual Anaconda installation path.
+
+To check the Python interpreter being used, run:
+
+```python
+import sys
+print(sys.executable)
+```
+
+---
+
+## 5. Ollama Installation and Model Setup
+
+1. Download and install Ollama from:
+   https://ollama.com/
+2. Open Command Prompt or Anaconda Prompt.
+3. Download the required model:
+
+```bash
+ollama pull llama3.2:1b
+```
+
+4. Test the model:
+
+```bash
+ollama run llama3.2:1b
+```
+
+5. Enter a simple question to check whether the model responds.
+6. Type `/bye` to exit the model.
+
+Ollama must be running locally for the AI integration to work.
+
+---
+
+## 6. Run the Python AI Connection
+
+1. Open the `Python` folder.
+2. Open `ollama_connection.py` using IDLE or another Python editor.
+3. Confirm that the Ollama API endpoint is:
+
+```python
+http://localhost:11434/api/generate
+```
+
+4. Run the Python file.
+5. Enter a question when prompted, if the script requests one.
+6. Check whether the AI model generates a response.
+
+If the script does not work, verify that Ollama is installed and the `llama3.2:1b` model is available.
+
+---
+
+## 7. Power BI AI Visual Setup
+
+The AI-powered Python visual requires Ollama to run on the same computer.
+
+1. Start Ollama.
+2. Open the Power BI project.
+3. Check the Python scripting environment in Power BI settings.
+4. Select the Python environment that contains the required packages.
+5. Refresh or interact with the report slicers.
+6. Check whether the AI insight changes according to the selected filters.
+
+**Important:** The local AI integration is intended to run in Power BI Desktop. It may not work in the Power BI Service cloud environment because it depends on a locally running Ollama model.
+
+---
+
+## 8. Troubleshooting
+
+### Python says `ModuleNotFoundError: No module named 'requests'`
+
+Install requests in the Python environment being used:
+
+```bash
+python -m pip install requests
+```
+
+### Ollama connection error
+
+- Check whether Ollama is installed.
+- Confirm that the model `llama3.2:1b` is downloaded.
+- Make sure Ollama is running.
+- Check the endpoint: `http://localhost:11434/api/generate`
+
+### Power BI cannot find the CSV file
+
+- Check the file location.
+- Update the source path in Power BI.
+- Refresh the report.
+
+### Power BI AI visual does not respond
+
+- Start Ollama.
+- Confirm that the Python environment is configured correctly.
+- Check whether the required Python packages are installed.
+- Try interacting with the report slicers again.
+
+---
+
+## 9. Final Execution Order
+
+Follow this order when setting up the project:
+
+1. Run the Google Colab notebook.
+2. Generate or confirm the cleaned CSV and SQLite database.
+3. Open and refresh the Power BI dashboard.
+4. Install and test Ollama.
+5. Run `ollama_connection.py`.
+6. Test the AI visual in Power BI Desktop.
+
+## Student Responsibility
+
+Students should understand the project workflow, verify that the project runs on their system, and prepare their own project report and presentation using their own screenshots, observations, and explanations.
